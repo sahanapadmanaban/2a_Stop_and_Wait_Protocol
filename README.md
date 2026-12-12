@@ -9,40 +9,38 @@ To write a python program to perform stop and wait protocol
 5. If your frames reach the server it will send ACK signal to client
 6. Stop the Program
 ## PROGRAM
-## server.py
-```
-import socket
-s=socket.socket()
-s.connect(('localhost', 8001))
-while True:
-    print(s.recv(1024).decode())
-    s.send("Acknowledgement Recived from the server".encode())
-``` 
 ## client.py
 ```
-import socket
-s=socket.socket()
-s.bind(('localhost', 8001))
-s.listen(5)
-c,addr=s.accept()
-while True:
-    i=input("Enter a data: ")
-    c.send(i.encode())
-    ack=c.recv(1024).decode()
-    if ack:
-        print(ack)
-        continue
-    else:
-        c.close()
-        break
+import socket 
+s=socket.socket() 
+s.connect(('localhost',8000)) 
+while True: 
+    data=s.recv(1024).decode() 
+    if not data: 
+        break 
+    print(data) 
+    s.send("Acknowledgement Recived".encode()) 
+```
+## server.py
+```
+import socket 
+s=socket.socket() 
+s.bind(('localhost',8000)) 
+s.listen(5) 
+c,addr=s.accept() 
+while True: 
+    i=input("Enter a sequence: ") 
+    c.send(i.encode()) 
+    ack=c.recv(1024).decode() 
+    if ack: 
+        print(ack) 
+        continue 
+    else: 
+        c.close() 
+        break 
 ```
 ## OUTPUT
-
-## sever
-<img width="1113" height="250" alt="image" src="https://github.com/user-attachments/assets/8867b549-e65f-4aef-ae88-54d206ba2ccb" />
-
-## client
-<img width="1116" height="260" alt="image" src="https://github.com/user-attachments/assets/9583cc87-8280-43a7-86d9-47500d01f118" />
+<img width="1921" height="1082" alt="image" src="https://github.com/user-attachments/assets/a209aaca-8c61-491c-80d6-7b6d3c7eacec" />
 
 ## RESULT
 Thus, python program to perform stop and wait protocol was successfully executed.
